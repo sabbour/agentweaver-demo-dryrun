@@ -1,0 +1,10 @@
+{
+  "name": "agentweaver-demo-dryrun",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal static demo app used for AgentWeaver blueprint-to-shipped-fix recordings.",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node test.js"
+  }
+}

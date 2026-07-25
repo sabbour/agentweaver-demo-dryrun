@@ -1,0 +1,58 @@
+:root {
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.welcome-banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 96px;
+  overflow: visible;
+  background: linear-gradient(90deg, #2b6cb0, #4299e1);
+  color: white;
+  padding: 12px 24px;
+  box-sizing: border-box;
+}
+
+.welcome-banner h1 {
+  margin: 0 0 4px 0;
+  font-size: 1.5rem;
+}
+
+.welcome-banner p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+main {
+  /* BUG: this margin assumes the banner is always 96px tall. On narrow
+     tablet widths the banner text wraps to a third line and grows taller
+     than 96px, but this tablet breakpoint shrinks the offset instead of
+     growing it — so the primary CTA button ends up underneath the banner
+     and becomes unclickable. See issue #1. */
+  margin-top: 112px;
+  padding: 0 24px 24px;
+}
+
+@media (max-width: 900px) {
+  main {
+    margin-top: 64px;
+  }
+}
+
+.cta-primary {
+  display: inline-block;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #2b6cb0;
+  color: white;
+  cursor: pointer;
+}
