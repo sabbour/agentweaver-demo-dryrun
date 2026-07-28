@@ -1,58 +1,319 @@
 :root {
-  font-family: system-ui, sans-serif;
+  --color-ink: #14261f;
+  --color-ink-soft: #3d5348;
+  --color-bg: #faf8f2;
+  --color-surface: #ffffff;
+  --color-brand: #0f6b4c;
+  --color-brand-dark: #0b4f39;
+  --color-brand-light: #e4f3ec;
+  --color-accent: #e8722c;
+  --color-border: #e1ddd0;
+  --focus-ring: 3px solid #1a73e8;
+  --radius: 14px;
+  --wrap-width: 1120px;
+  /* Rendered height of the sticky .site-header (header-inner padding +
+     content row), used to offset in-page anchor jumps so the sticky
+     banner never overlaps the section it scrolls to. */
+  --header-height: 88px;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* Compensate in-page anchor jumps (e.g. the header's "Plan my first
+     trip" link to #cta) for the sticky header's height, so the header
+     never lands on top of — and overlaps — the scrolled-to section. */
+  scroll-padding-top: var(--header-height);
 }
 
 body {
   margin: 0;
   padding: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  line-height: 1.5;
 }
 
-.welcome-banner {
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.wrap {
+  max-width: var(--wrap-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Accessible skip link: visually hidden until focused */
+.skip-link {
   position: absolute;
-  top: 0;
+  left: -999px;
+  top: auto;
+  background: var(--color-brand-dark);
+  color: #fff;
+  padding: 12px 20px;
+  z-index: 100;
+  border-radius: 0 0 8px 0;
+}
+
+.skip-link:focus {
   left: 0;
-  right: 0;
-  height: 96px;
-  overflow: visible;
-  background: linear-gradient(90deg, #2b6cb0, #4299e1);
-  color: white;
+  top: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Header */
+.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-brand-dark);
+}
+
+.logo-mark {
+  color: var(--color-accent);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 999px;
   padding: 12px 24px;
-  box-sizing: border-box;
+  font-size: 1rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-.welcome-banner h1 {
-  margin: 0 0 4px 0;
-  font-size: 1.5rem;
+.btn-primary {
+  background: var(--color-accent);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(232, 114, 44, 0.35);
 }
 
-.welcome-banner p {
-  margin: 0;
+.btn-primary:hover {
+  background: #cf5f1e;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-brand-dark);
+  border-color: var(--color-brand-dark);
+  padding: 8px 18px;
   font-size: 0.95rem;
 }
 
-main {
-  /* BUG: this margin assumes the banner is always 96px tall. On narrow
-     tablet widths the banner text wraps to a third line and grows taller
-     than 96px, but this tablet breakpoint shrinks the offset instead of
-     growing it — so the primary CTA button ends up underneath the banner
-     and becomes unclickable. See issue #1. */
-  margin-top: 112px;
-  padding: 0 24px 24px;
+.btn-ghost:hover {
+  background: var(--color-brand-light);
 }
 
+.btn-large {
+  padding: 16px 32px;
+  font-size: 1.1rem;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(160deg, var(--color-brand) 0%, var(--color-brand-dark) 100%);
+  color: #ffffff;
+}
+
+.hero-inner {
+  padding: 88px 24px 96px;
+  text-align: center;
+  max-width: 780px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #bfe6d3;
+  margin: 0 0 16px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.15;
+  margin: 0 0 20px;
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: #e3f1ea;
+  max-width: 620px;
+  margin: 0 auto 36px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #cfe8dc;
+}
+
+/* Value propositions */
+.values {
+  padding: 80px 0;
+}
+
+.section-heading {
+  text-align: center;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  margin: 0 0 48px;
+  color: var(--color-ink);
+}
+
+.value-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.value-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  text-align: left;
+}
+
+.value-icon {
+  font-size: 1.75rem;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.value-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  color: var(--color-brand-dark);
+}
+
+.value-card p {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 0.98rem;
+}
+
+/* CTA band */
+.cta-band {
+  background: var(--color-brand-light);
+  padding: 72px 0;
+  /* Belt-and-suspenders alongside html's scroll-padding-top: keeps the
+     sticky header from covering this section (and its button) when it
+     is reached via the header's #cta anchor link. */
+  scroll-margin-top: var(--header-height);
+}
+
+.cta-inner {
+  text-align: center;
+  max-width: 640px;
+}
+
+.cta-inner h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--color-brand-dark);
+}
+
+.cta-inner p {
+  margin: 0 0 28px;
+  color: var(--color-ink-soft);
+  font-size: 1.05rem;
+}
+
+/* Footer */
+.site-footer {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--color-ink-soft);
+  font-size: 0.9rem;
+}
+
+/* Tablet breakpoint */
 @media (max-width: 900px) {
-  main {
-    margin-top: 64px;
+  .value-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-inner {
+    padding: 64px 24px 72px;
   }
 }
 
-.cta-primary {
-  display: inline-block;
-  padding: 12px 20px;
-  font-size: 1rem;
-  border: none;
-  border-radius: 6px;
-  background: #2b6cb0;
-  color: white;
-  cursor: pointer;
+/* Mobile breakpoint */
+@media (max-width: 560px) {
+  :root {
+    /* The header stacks to two rows at this width, so it renders taller;
+       bump the anchor-scroll offset to match. */
+    --header-height: 132px;
+  }
+
+  .value-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .hero-inner {
+    padding: 48px 20px 56px;
+  }
+
+  .values,
+  .cta-band {
+    padding: 56px 0;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
 }
